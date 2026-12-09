@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Dream Weaver AI",
+    "slug": "p8b2490ee44d1486eae6c809779ecf814",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p8b2490ee44d1486eae6c809779ecf814",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.lovable.dreamweaverai.xgmpxh"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.lovable.dreamweaverai.xgmpxh"
+    }
+  }
+}
