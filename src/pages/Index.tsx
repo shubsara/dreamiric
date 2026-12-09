@@ -339,7 +339,7 @@ const Index = () => {
         {showMobileDreamView ? (
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Mobile dream view header */}
-            <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-border/30 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+            <div className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-border/30 bg-background/80 backdrop-blur-xs sticky top-0 z-10">
               <button
                 onClick={() => setSelectedDreamId(null)}
                 className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors font-body text-sm"
@@ -359,7 +359,7 @@ const Index = () => {
         ) : (
           <>
             {/* Mobile top header */}
-            <header className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-border/30 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+            <header className="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-border/30 bg-background/80 backdrop-blur-xs sticky top-0 z-10">
               <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
                 <Moon className="w-4 h-4 text-primary" />
               </div>

@@ -1,3 +1,5 @@
+import { analyzeDream } from "@/lib/analyze-dream.functions";
+import { transcribeDream } from "@/lib/transcribe-dream.functions";
 import { useState } from "react";
 import { Mic, PenLine, X, Loader2, Sparkles, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -54,23 +56,11 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
       const formData = new FormData();
       formData.append("audio", blob, "dream.webm");
 
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error("Not authenticated");
-
-      const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-
-      const transcribeResp = await fetch(`${SUPABASE_URL}/functions/v1/transcribe-dream`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${session.access_token}` },
-        body: formData,
-      });
-
-      if (!transcribeResp.ok) throw new Error("Transcription failed");
-      const { transcript } = await transcribeResp.json();
+      const { transcript } = await transcribeDream({ data: formData });
 
       if (!transcript?.trim()) throw new Error("Could not transcribe audio. Please try again or use text mode.");
 
-      await analyzeDream(transcript);
+      await createAndAnalyze(transcript);
     } catch (e: any) {
       toast({ variant: "destructive", title: "Error", description: e.message });
       setStage("input");
@@ -79,10 +69,10 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
 
   const processText = async () => {
     if (!textInput.trim()) return;
-    await analyzeDream(textInput.trim());
+    await createAndAnalyze(textInput.trim());
   };
 
-  const analyzeDream = async (dreamText: string) => {
+  const createAndAnalyze = async (dreamText: string) => {
     setStage("analyzing");
     setStatusMessage("Creating your dream entry...");
 
@@ -97,24 +87,7 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
 
       setStatusMessage("Painting your dreamscape...");
 
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) throw new Error("Not authenticated");
-
-      const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-
-      const analyzeResp = await fetch(`${SUPABASE_URL}/functions/v1/analyze-dream`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ dreamText, dreamId: dream.id, analysisLanguage }),
-      });
-
-      if (!analyzeResp.ok) {
-        const err = await analyzeResp.json();
-        throw new Error(err.error || "Analysis failed");
-      }
+      await analyzeDream({ data: { dreamText, dreamId: dream.id, analysisLanguage } });
 
       onDreamCreated(dream.id);
     } catch (e: any) {
@@ -188,7 +161,7 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
                 className={cn(
                   "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-body font-medium transition-all",
                   mode === "voice"
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -200,7 +173,7 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
                 className={cn(
                   "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-body font-medium transition-all",
                   mode === "text"
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary text-primary-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >

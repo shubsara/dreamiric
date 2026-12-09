@@ -59,7 +59,7 @@ export function RetentionBanner({ dreamCount, lastDreamDate, onNewDream }: Reten
   if (daysSince === 0) return null;
 
   // Pick message tier
-  let msg = MESSAGES.find((m) => dreamCount >= m.min && dreamCount <= m.max) ?? MESSAGES[MESSAGES.length - 1];
+  let msg = MESSAGES.find((m) => dreamCount >= m.min && dreamCount <= m.max) ?? MESSAGES[MESSAGES.length - 1]!;
 
   // Override message if user hasn't logged in a while
   if (daysSince !== null && daysSince >= 3) {

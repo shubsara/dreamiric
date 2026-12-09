@@ -69,7 +69,7 @@ export function OnboardingTour({ onComplete }: OnboardingTourProps) {
   const [tooltipStyle, setTooltipStyle] = useState<React.CSSProperties>({});
   const tooltipRef = useRef<HTMLDivElement>(null);
 
-  const current = STEPS[step];
+  const current = STEPS[step] ?? STEPS[0]!;
   const isLast = step === STEPS.length - 1;
   const isFirst = step === 0;
   const Icon = current.icon;

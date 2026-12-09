@@ -1,3 +1,4 @@
+import { createRazorpayOrder } from "@/lib/create-razorpay-order.functions";
 import { X, Sparkles, Check, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -37,12 +38,10 @@ export function SubscriptionModal({ onClose, onSubscribe, dreamCount }: Subscrip
     setLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("create-razorpay-order", {
-        body: { plan: selectedPlan },
-      });
+      const data = await createRazorpayOrder({ data: { plan: selectedPlan } });
 
-      if (error || !data?.order_id) {
-        throw new Error(error?.message || "Failed to create order");
+      if (!data?.order_id) {
+        throw new Error("Failed to create order");
       }
 
       const options = {

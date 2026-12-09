@@ -57,7 +57,7 @@ export function DreamCard({ dream, onClick, delay = 0 }: DreamCardProps) {
         {/* Emotional theme badge */}
         {dream.emotional_theme && (
           <div className="absolute top-3 right-3">
-            <span className="px-2.5 py-1 rounded-full text-xs font-body font-medium bg-primary/20 text-primary border border-primary/30 backdrop-blur-sm flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-full text-xs font-body font-medium bg-primary/20 text-primary border border-primary/30 backdrop-blur-xs flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
               {dream.emotional_theme}
             </span>

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Moon, Shield, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 const SECTIONS: { title: string; body: React.ReactNode }[] = [
   {
@@ -249,7 +249,7 @@ export default function PrivacyPolicy() {
           {SECTIONS.map((section, i) => (
             <section
               key={section.title}
-              className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-sm p-6 md:p-8 space-y-4 animate-dream-in"
+              className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-xs p-6 md:p-8 space-y-4 animate-dream-in"
               style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
             >
               <h2 className="font-display text-lg md:text-xl font-semibold text-foreground">{section.title}</h2>

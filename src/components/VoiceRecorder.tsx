@@ -38,7 +38,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
       analyser.getByteFrequencyData(dataArray);
       const bars = Array.from({ length: 40 }, (_, i) => {
         const idx = Math.floor((i / 40) * dataArray.length);
-        return Math.max(3, (dataArray[idx] / 255) * 48);
+        return Math.max(3, ((dataArray[idx] ?? 0) / 255) * 48);
       });
       setWaveform(bars);
       animFrameRef.current = requestAnimationFrame(animate);

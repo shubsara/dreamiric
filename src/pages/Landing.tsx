@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sparkles, Brain, TrendingUp, Mic, Shield, ArrowRight, Star, ChevronRight, HelpCircle, ChevronDown, Check, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { cn } from "@/lib/utils";
 
 const JSON_LD_ORG = {
@@ -232,7 +232,7 @@ export default function Landing() {
             <div
               key={f.title}
               className={cn(
-                "group rounded-2xl p-6 space-y-4 border border-border/40 bg-card/50 backdrop-blur-sm",
+                "group rounded-2xl p-6 space-y-4 border border-border/40 bg-card/50 backdrop-blur-xs",
                 "hover:border-primary/30 hover:shadow-glow transition-all duration-300 hover:-translate-y-1",
                 "animate-dream-in"
               )}
@@ -285,7 +285,7 @@ export default function Landing() {
           {TESTIMONIALS.map((t, i) => (
             <div
               key={t.name}
-              className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-sm p-6 space-y-4 animate-dream-in"
+              className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-xs p-6 space-y-4 animate-dream-in"
               style={{ animationDelay: `${i * 100}ms` }}
             >
               <div className="flex gap-0.5">
@@ -317,7 +317,7 @@ export default function Landing() {
             <button
               key={i}
               onClick={() => setOpenFaq(openFaq === i ? null : i)}
-              className="w-full text-left rounded-2xl bg-card/60 border border-border/40 backdrop-blur-sm p-5 transition-all hover:border-primary/30 animate-dream-in"
+              className="w-full text-left rounded-2xl bg-card/60 border border-border/40 backdrop-blur-xs p-5 transition-all hover:border-primary/30 animate-dream-in"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="flex items-center justify-between gap-4">
@@ -351,7 +351,7 @@ export default function Landing() {
 
         <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {/* Free Plan */}
-          <div className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-sm p-8 space-y-6 animate-dream-in">
+          <div className="rounded-2xl bg-card/60 border border-border/40 backdrop-blur-xs p-8 space-y-6 animate-dream-in">
             <div>
               <h3 className="font-display text-xl font-semibold text-foreground">Free</h3>
               <p className="text-sm text-muted-foreground font-body mt-1">Perfect for getting started</p>
@@ -378,7 +378,7 @@ export default function Landing() {
           </div>
 
           {/* Pro Plan */}
-          <div className="relative rounded-2xl bg-gradient-to-br from-primary/10 via-card to-accent/5 border-2 border-primary/30 backdrop-blur-sm p-8 space-y-6 animate-dream-in shadow-glow" style={{ animationDelay: "100ms" }}>
+          <div className="relative rounded-2xl bg-gradient-to-br from-primary/10 via-card to-accent/5 border-2 border-primary/30 backdrop-blur-xs p-8 space-y-6 animate-dream-in shadow-glow" style={{ animationDelay: "100ms" }}>
             <div className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-primary text-primary-foreground text-[11px] font-body font-semibold">
               Most Popular
             </div>

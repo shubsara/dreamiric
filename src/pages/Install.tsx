@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Moon, Download, Smartphone, Share, Plus, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;

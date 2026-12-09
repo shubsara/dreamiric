@@ -106,7 +106,7 @@ export default function Auth() {
                   className={cn(
                     "flex-1 py-2 rounded-lg text-sm font-body font-medium transition-all capitalize",
                     mode === m
-                      ? "bg-primary text-primary-foreground shadow-sm"
+                      ? "bg-primary text-primary-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >

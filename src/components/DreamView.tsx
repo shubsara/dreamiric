@@ -1,3 +1,4 @@
+import { analyzeDream } from "@/lib/analyze-dream.functions";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Sparkles, Brain, MessageCircle, Moon, ChevronDown, ChevronUp, Globe, Loader2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -105,10 +106,9 @@ export function DreamView({ dreamId, onBack, hideMobileBackButton = false }: Dre
     if (!dream || reanalyzing) return;
     setReanalyzing(true);
     try {
-      const { data, error } = await supabase.functions.invoke("analyze-dream", {
-        body: { dreamId: dream.id, dreamText: dream.dream_text, analysisLanguage: lang },
+      const data = await analyzeDream({
+        data: { dreamId: dream.id, dreamText: dream.dream_text, analysisLanguage: lang },
       });
-      if (error) throw error;
       if (data) {
         setDream(prev => prev ? {
           ...prev,
@@ -220,7 +220,7 @@ export function DreamView({ dreamId, onBack, hideMobileBackButton = false }: Dre
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
             <div className="absolute bottom-3 left-3">
-              <span className="text-xs text-muted-foreground font-body bg-background/60 px-2 py-1 rounded-full backdrop-blur-sm">
+              <span className="text-xs text-muted-foreground font-body bg-background/60 px-2 py-1 rounded-full backdrop-blur-xs">
                 AI Dream Visualization
               </span>
             </div>
@@ -302,7 +302,7 @@ export function DreamView({ dreamId, onBack, hideMobileBackButton = false }: Dre
               className={cn(
                 "flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-body font-medium transition-all",
                 activeTab === "interpretation"
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -314,7 +314,7 @@ export function DreamView({ dreamId, onBack, hideMobileBackButton = false }: Dre
               className={cn(
                 "flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-body font-medium transition-all",
                 activeTab === "chat"
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

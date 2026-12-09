@@ -21,6 +21,7 @@ function calculateStreak(dates: string[]): number {
   yesterday.setDate(yesterday.getDate() - 1);
 
   const mostRecent = uniqueDays[0];
+  if (!mostRecent) return 0;
   mostRecent.setHours(0, 0, 0, 0);
 
   // Streak must include today or yesterday
@@ -32,6 +33,7 @@ function calculateStreak(dates: string[]): number {
   for (let i = 1; i < uniqueDays.length; i++) {
     const prev = uniqueDays[i - 1];
     const curr = uniqueDays[i];
+    if (!prev || !curr) break;
     const diffDays = Math.round((prev.getTime() - curr.getTime()) / (1000 * 60 * 60 * 24));
     if (diffDays === 1) {
       streak++;

@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { Bell, BellOff, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import {
+  deletePushSubscription,
+  getVapidKey,
+  savePushSubscription,
+} from "@/lib/push-subscription.functions";
 import { useToast } from "@/hooks/use-toast";
 
 function urlBase64ToUint8Array(base64String: string): ArrayBuffer {
@@ -39,8 +43,8 @@ export function NotificationToggle() {
     setStatus("loading");
     try {
       // 1. Get VAPID public key from edge function
-      const { data, error } = await supabase.functions.invoke("get-vapid-key");
-      if (error || !data?.publicKey) {
+      const data = await getVapidKey().catch(() => null);
+      if (!data?.publicKey) {
         throw new Error("Push notifications aren't configured yet. Please add VAPID keys.");
       }
 
@@ -65,14 +69,12 @@ export function NotificationToggle() {
 
       // 4. Save subscription to backend
       const subJson = subscription.toJSON();
-      const { error: saveError } = await supabase.functions.invoke("save-push-subscription", {
-        body: {
-          endpoint: subJson.endpoint,
-          keys: subJson.keys,
+      await savePushSubscription({
+        data: {
+          endpoint: subJson.endpoint ?? "",
+          keys: { p256dh: subJson.keys?.["p256dh"] ?? "", auth: subJson.keys?.["auth"] ?? "" },
         },
       });
-
-      if (saveError) throw saveError;
 
       setStatus("subscribed");
       toast({
@@ -100,10 +102,7 @@ export function NotificationToggle() {
         const endpoint = subscription.endpoint;
         await subscription.unsubscribe();
 
-        await supabase.functions.invoke("save-push-subscription", {
-          method: "DELETE",
-          body: { endpoint },
-        });
+        await deletePushSubscription({ data: { endpoint } });
       }
 
       setStatus("idle");

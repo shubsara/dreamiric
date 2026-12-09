@@ -38,11 +38,10 @@ export function DreamChat({ dreamId, dreamText, interpretation, initialMessages 
     let assistantContent = "";
 
     try {
-      const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) throw new Error("Please sign in again to continue.");
 
-      const resp = await fetch(`${SUPABASE_URL}/functions/v1/dream-chat`, {
+      const resp = await fetch("/api/dream-chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -192,7 +191,7 @@ export function DreamChat({ dreamId, dreamText, interpretation, initialMessages 
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
             placeholder="Ask about a symbol..."
-            className="flex-1 bg-input border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 font-body transition-colors"
+            className="flex-1 bg-input border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary/50 font-body transition-colors"
           />
           <Button
             onClick={sendMessage}

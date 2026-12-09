@@ -1,0 +1,58 @@
+{
+ "functions": [
+  {
+   "name": "analyze-dream",
+   "classification": "internal-only",
+   "signal": "called from src/components/NewDreamModal.tsx and DreamView.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "create-razorpay-order",
+   "classification": "internal-only",
+   "signal": "called from src/components/SubscriptionModal.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "dream-chat",
+   "classification": "internal-only (custom response)",
+   "signal": "streams SSE; called from src/components/DreamChat.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "get-vapid-key",
+   "classification": "internal-only",
+   "signal": "called from src/components/NotificationToggle.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "psychological-profile",
+   "classification": "internal-only",
+   "signal": "called from src/components/DreamPatterns.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "razorpay-webhook",
+   "classification": "webhook receiver",
+   "signal": "name matches *-webhook; verifies Razorpay HMAC signature; broad CORS",
+   "outcome": "left"
+  },
+  {
+   "name": "save-push-subscription",
+   "classification": "internal-only",
+   "signal": "called from src/components/NotificationToggle.tsx",
+   "outcome": "migrated"
+  },
+  {
+   "name": "send-morning-reminder",
+   "classification": "cron target",
+   "signal": "scheduled 7 AM UTC reminder; no call sites in src/",
+   "outcome": "left"
+  },
+  {
+   "name": "transcribe-dream",
+   "classification": "internal-only",
+   "signal": "called from src/components/NewDreamModal.tsx",
+   "outcome": "migrated"
+  }
+ ]
+}

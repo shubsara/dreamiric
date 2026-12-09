@@ -1,3 +1,4 @@
+import { psychologicalProfile } from "@/lib/psychological-profile.functions";
 import { useState, useEffect, useMemo } from "react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -93,7 +94,7 @@ function CalendarHeatmap({ dreamsByDate }: { dreamsByDate: Record<string, number
     const firstDay = week.find(d => d !== null);
     if (firstDay && firstDay.date.getDate() <= 7) {
       const label = firstDay.date.toLocaleDateString("en-US", { month: "short" });
-      if (!monthLabels.length || monthLabels[monthLabels.length - 1].label !== label) {
+      if (!monthLabels.length || monthLabels[monthLabels.length - 1]?.label !== label) {
         monthLabels.push({ label, col: wi });
       }
     }
@@ -192,9 +193,7 @@ function PsychologicalProfileSection({ dreamCount }: { dreamCount: number }) {
     setLoading(true);
     setError(null);
     try {
-      const { data, error: fnError } = await supabase.functions.invoke("psychological-profile");
-      if (fnError) throw fnError;
-      if (data?.error) throw new Error(data.error);
+      const data = await psychologicalProfile();
       setProfile(data.profile);
     } catch (e: any) {
       setError(e?.message || "Failed to generate profile");
@@ -513,9 +512,10 @@ export function DreamPatterns() {
     const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const counts = [0, 0, 0, 0, 0, 0, 0];
     dreams.forEach(d => {
-      counts[new Date(d.created_at).getDay()]++;
+      const day = new Date(d.created_at).getDay();
+      counts[day] = (counts[day] ?? 0) + 1;
     });
-    return days.map((name, i) => ({ name, count: counts[i] }));
+    return days.map((name, i) => ({ name, count: counts[i] ?? 0 }));
   }, [dreams]);
 
   const totalDreams = dreams.length;
