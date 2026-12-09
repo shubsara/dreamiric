@@ -9,3 +9,4 @@
 - Styling is Tailwind v4 configured in `src/styles.css`; colour tokens are bare HSL triplets read as `hsl(var(--token))`, custom classes are `@utility` blocks. Why: keeps existing `hsl(var(--x))` usages working after the v3 → v4 move.
 - `src/service-worker.ts` is kept but excluded from the build and typecheck; no service worker is registered. Why: the PWA plugin does not exist on this stack; re-integration is a separate task.
 - AI calls use the Lovable AI Gateway with `LOVABLE_API_KEY` from the server environment only. Why: keys never reach the browser.
+- Voice recording owns and releases its microphone tracks, AudioContext, recorder callbacks and object URLs on unmount; MIME selection stays in `src/lib/recording-format.ts` with tests. Why: switching input modes must not leave the microphone running, and browsers support different audio formats.
