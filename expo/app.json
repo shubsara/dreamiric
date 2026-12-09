@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Dream Weaver AI",
+    "name": "Dreamiric",
     "slug": "p8b2490ee44d1486eae6c809779ecf814",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "p8b2490ee44d1486eae6c809779ecf814",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,15 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Dreamiric uses the microphone so you can speak a dream aloud and have it written into your journal.",
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "android": {
       "package": "app.lovable.dreamweaverai.xgmpxh"
