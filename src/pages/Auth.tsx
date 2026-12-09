@@ -177,10 +177,11 @@ export default function Auth() {
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label className="text-xs font-body text-muted-foreground uppercase tracking-wider">Email</label>
+                <label htmlFor="auth-email" className="text-xs font-body text-muted-foreground uppercase tracking-wider">Email</label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
+                    id="auth-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -194,10 +195,11 @@ export default function Auth() {
               {/* Password (not in forgot mode) */}
               {mode !== "forgot" && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-body text-muted-foreground uppercase tracking-wider">Password</label>
+                  <label htmlFor="auth-password" className="text-xs font-body text-muted-foreground uppercase tracking-wider">Password</label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                     <Input
+                      id="auth-password"
                       type={showPassword ? "text" : "password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Mic, Square, Play, Pause, Trash2, CheckCircle, MicOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { recordingMimeType } from "@/lib/recording-format";
 
 interface VoiceRecorderProps {
   onRecordingComplete: (blob: Blob) => void;
@@ -9,13 +10,13 @@ interface VoiceRecorderProps {
 
 export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
   const [isRecording, setIsRecording] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [hasRecording, setHasRecording] = useState(false);
   const [duration, setDuration] = useState(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [waveform, setWaveform] = useState<number[]>(Array(40).fill(3));
   const [micDenied, setMicDenied] = useState(false);
+  const [recordingError, setRecordingError] = useState("");
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -24,11 +25,40 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const blobRef = useRef<Blob | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const contextRef = useRef<AudioContext | null>(null);
+  const urlRef = useRef<string | null>(null);
+  const mountedRef = useRef(false);
+  const startingRef = useRef(false);
+
+  const releaseMicrophone = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    if (contextRef.current) void contextRef.current.close().catch(() => {});
+    contextRef.current = null;
+    if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+  };
+
+  const releaseRecording = () => {
+    audioRef.current?.pause();
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = null;
+    blobRef.current = null;
+  };
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       if (timerRef.current) clearInterval(timerRef.current);
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      const recorder = mediaRecorderRef.current;
+      if (recorder) {
+        recorder.onstop = null;
+        recorder.ondataavailable = null;
+        if (recorder.state !== "inactive") recorder.stop();
+      }
+      releaseMicrophone();
+      releaseRecording();
     };
   }, []);
 
@@ -47,16 +77,29 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
   };
 
   const startRecording = async () => {
+    if (startingRef.current || isRecording) return;
+    startingRef.current = true;
+    setRecordingError("");
     try {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+        throw new Error("Recording is unavailable in this browser. Please use Write mode.");
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      streamRef.current = stream;
       const audioContext = new AudioContext();
+      contextRef.current = audioContext;
       const source = audioContext.createMediaStreamSource(stream);
       const analyser = audioContext.createAnalyser();
       analyser.fftSize = 256;
       source.connect(analyser);
       analyserRef.current = analyser;
 
-      const mediaRecorder = new MediaRecorder(stream);
+      const mimeType = recordingMimeType((type) => MediaRecorder.isTypeSupported(type));
+      const mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       mediaRecorderRef.current = mediaRecorder;
       chunksRef.current = [];
 
@@ -65,12 +108,15 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
       };
 
       mediaRecorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        releaseMicrophone();
+        if (!mountedRef.current) return;
+        const blob = new Blob(chunksRef.current, { type: mediaRecorder.mimeType || chunksRef.current[0]?.type || "audio/webm" });
+        releaseRecording();
         blobRef.current = blob;
         const url = URL.createObjectURL(blob);
+        urlRef.current = url;
         setAudioUrl(url);
         setHasRecording(true);
-        stream.getTracks().forEach((t) => t.stop());
         if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
         setWaveform(Array(40).fill(3));
       };
@@ -84,10 +130,15 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
       timerRef.current = setInterval(() => setDuration((d) => d + 1), 1000);
       animateWaveform(analyser);
     } catch (err: any) {
-      console.error("Microphone access denied:", err);
+      releaseMicrophone();
+      if (!mountedRef.current) return;
       if (err?.name === "NotAllowedError" || err?.name === "PermissionDeniedError") {
         setMicDenied(true);
+      } else {
+        setRecordingError("Could not start recording. Check your microphone or use Write mode.");
       }
+    } finally {
+      startingRef.current = false;
     }
   };
 
@@ -95,12 +146,13 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
-      setIsPaused(false);
       if (timerRef.current) clearInterval(timerRef.current);
     }
   };
 
   const discardRecording = () => {
+    releaseRecording();
+    setIsPlaying(false);
     setHasRecording(false);
     setAudioUrl(null);
     setDuration(0);
@@ -120,8 +172,10 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play();
-      setIsPlaying(true);
+      void audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {
+        setIsPlaying(false);
+        setRecordingError("Could not play the recording. Please record again.");
+      });
     }
   };
 
@@ -159,6 +213,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
 
   return (
     <div className="flex flex-col items-center gap-6">
+      {recordingError && <p role="alert" className="text-sm text-destructive">{recordingError}</p>}
       {/* Waveform visualizer */}
       <div className="w-full h-16 flex items-center justify-center gap-[2px] px-4">
         {waveform.map((h, i) => (
@@ -183,6 +238,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
         <div className="flex items-center gap-4">
           {!isRecording ? (
             <button
+              aria-label="Start recording"
               onClick={startRecording}
               className={cn(
                 "w-20 h-20 rounded-full flex items-center justify-center",
@@ -195,6 +251,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
             </button>
           ) : (
             <button
+              aria-label="Stop recording"
               onClick={stopRecording}
               className="w-20 h-20 rounded-full flex items-center justify-center bg-destructive animate-record-pulse border-4 border-destructive/50"
             >
@@ -214,6 +271,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
             <Button
               variant="outline"
               size="icon"
+              aria-label={isPlaying ? "Pause recording" : "Play recording"}
               onClick={togglePlayback}
               className="w-10 h-10 rounded-full border-primary/30 text-primary hover:bg-primary/10"
             >
@@ -225,6 +283,7 @@ export function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProps) {
             <Button
               variant="ghost"
               size="icon"
+              aria-label="Discard recording"
               onClick={discardRecording}
               className="w-10 h-10 rounded-full text-muted-foreground hover:text-destructive hover:bg-destructive/10"
             >

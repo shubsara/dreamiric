@@ -106,6 +106,7 @@ export function SubscriptionModal({ onClose, onSubscribe, dreamCount }: Subscrip
       <div className="relative w-full max-w-md bg-card border border-border rounded-3xl shadow-dream overflow-hidden animate-dream-in">
         {/* Close */}
         <button
+          aria-label="Close plans"
           onClick={onClose}
           className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
         >

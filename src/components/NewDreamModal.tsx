@@ -111,6 +111,7 @@ export function NewDreamModal({ onClose, onDreamCreated }: NewDreamModalProps) {
         {/* Close button */}
         {!isProcessing && (
           <button
+            aria-label="Close dream entry"
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
           >
