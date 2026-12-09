@@ -1,0 +1,131 @@
+// lovable-skill: expo-backend-api@14. Generated from src/routes/api/public/ by `bun run gen:api`; do not edit.
+import { api, setTokenProvider } from "./lovable-api";
+import { getAccessToken } from "./api-auth";
+
+export { ApiError } from "./lovable-api";
+
+setTokenProvider(getAccessToken);
+
+// An enum value in a response that this build was not generated with reaches screens as this literal.
+export const UNKNOWN_ENUM_VALUE = "__unknown__";
+
+interface EnumShape {
+  enum?: unknown[];
+  props?: Record<string, EnumShape>;
+  items?: EnumShape;
+  anyOf?: Record<string, EnumShape>;
+}
+
+function _knownEnums(value: unknown, shape: EnumShape): unknown {
+  if (shape.enum) return shape.enum.includes(value) ? value : UNKNOWN_ENUM_VALUE;
+  if (shape.anyOf) {
+    const branch = shape.anyOf[value === null ? "null" : Array.isArray(value) ? "array" : typeof value];
+    return branch ? _knownEnums(value, branch) : value;
+  }
+  if (Array.isArray(value)) {
+    const items = shape.items;
+    return items ? value.map((item) => _knownEnums(item, items)) : value;
+  }
+  if (value !== null && typeof value === "object" && shape.props) {
+    const record = value as Record<string, unknown>;
+    for (const [key, prop] of Object.entries(shape.props)) {
+      if (Object.prototype.hasOwnProperty.call(record, key)) record[key] = _knownEnums(record[key], prop);
+    }
+  }
+  return value;
+}
+
+export interface CreateDreamInput {
+  dreamText: string;
+}
+export interface CreateDreamOutput {
+  id: string;
+  title: string;
+  dreamText: string;
+  emotionalTheme: string | null;
+  imageUrl: string | null;
+  interpretation: string | null;
+  symbols: {
+    name: string;
+    meaning: string;
+  }[];
+  createdAt: string;
+}
+export function createDream(input: CreateDreamInput): Promise<CreateDreamOutput> {
+  return api.post<CreateDreamOutput>(`/api/public/dreams`, input);
+}
+
+export interface DeleteAccountOutput {
+  deleted: true | "__unknown__";
+}
+export function deleteAccount(): Promise<DeleteAccountOutput> {
+  return api.delete<DeleteAccountOutput>(`/api/public/account`).then((data) => _knownEnums(data, {"props":{"deleted":{"enum":[true]}}}) as DeleteAccountOutput);
+}
+
+export interface GetAccountOutput {
+  isPro: boolean;
+  plan: string | null;
+  proUntil: string | null;
+  dreamCount: number;
+  freeLimit: number;
+}
+export function getAccount(): Promise<GetAccountOutput> {
+  return api.get<GetAccountOutput>(`/api/public/account`);
+}
+
+export interface GetDreamInput {
+  id: string;
+}
+export interface GetDreamOutput {
+  id: string;
+  title: string;
+  dreamText: string;
+  emotionalTheme: string | null;
+  imageUrl: string | null;
+  interpretation: string | null;
+  symbols: {
+    name: string;
+    meaning: string;
+  }[];
+  createdAt: string;
+}
+export function getDream(input: GetDreamInput): Promise<GetDreamOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetDreamOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface InterpretDreamInput {
+  id: string;
+}
+export interface InterpretDreamOutput {
+  id: string;
+  title: string;
+  dreamText: string;
+  emotionalTheme: string | null;
+  imageUrl: string | null;
+  interpretation: string | null;
+  symbols: {
+    name: string;
+    meaning: string;
+  }[];
+  createdAt: string;
+}
+export function interpretDream(input: InterpretDreamInput): Promise<InterpretDreamOutput> {
+  const { id, ...rest } = input;
+  return api.post<InterpretDreamOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}/interpret`, rest);
+}
+
+export interface ListDreamsOutput {
+  dreams: {
+    id: string;
+    title: string;
+    excerpt: string;
+    emotionalTheme: string | null;
+    imageUrl: string | null;
+    interpreted: boolean;
+    createdAt: string;
+  }[];
+}
+export function listDreams(): Promise<ListDreamsOutput> {
+  return api.get<ListDreamsOutput>(`/api/public/dreams`);
+}

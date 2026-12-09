@@ -14,3 +14,7 @@
 - Phone packages with native code load behind an availability check in `expo/lib/` (see `expo/lib/audio.ts`), and the screen shows an unavailable state when missing. Why: an older installed shell without the module would crash at launch.
 - An unfinished dream is kept on the phone through `expo/lib/draft.ts` and restored on launch. Why: a half-told dream must never be lost.
 - Digital subscriptions in the phone app are sold only through the stores' in-app purchase; Razorpay stays web-only. Why: App Store guideline 3.1.1.
+- Dream interpretation lives in `src/lib/analyze-dream.server.ts`; the website's server function and the phone operation both call it. Why: one interpretation behaviour on both.
+- Pro status and the free-dream limit are decided in `src/lib/pro-status.ts` (tested); the phone reads them through the account operation, never from tables. Why: the phone and the website must agree on who is Pro.
+- The phone's tabs are declared once in `expo/lib/tabs.ts` and both tab layouts map over it; tab screens pad with `useTabScreenInsets()`. Why: Quick view and the phones must not drift.
+- The phone app shows plan status only and never links or points to web checkout. Why: App Store guideline 3.1.1.

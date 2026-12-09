@@ -16,6 +16,11 @@ import { Route as JournalRouteImport } from './routes/journal'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiDreamChatRouteImport } from './routes/api/dream-chat'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicDreamsRouteImport } from './routes/api/public/dreams'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicDreamsIdRouteImport } from './routes/api/public/dreams.$id'
+import { Route as ApiPublicDreamsIdInterpretRouteImport } from './routes/api/public/dreams.$id.interpret'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +57,32 @@ const ApiDreamChatRoute = ApiDreamChatRouteImport.update({
   path: '/api/dream-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDreamsRoute = ApiPublicDreamsRouteImport.update({
+  id: '/api/public/dreams',
+  path: '/api/public/dreams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDreamsIdRoute = ApiPublicDreamsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicDreamsRoute,
+} as any)
+const ApiPublicDreamsIdInterpretRoute =
+  ApiPublicDreamsIdInterpretRouteImport.update({
+    id: '/interpret',
+    path: '/interpret',
+    getParentRoute: () => ApiPublicDreamsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +92,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
+  '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +106,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
+  '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +121,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
+  '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +137,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/api/public/account'
+    | '/api/public/dreams'
+    | '/api/public/version'
+    | '/api/public/dreams/$id'
+    | '/api/public/dreams/$id/interpret'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +151,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/api/public/account'
+    | '/api/public/dreams'
+    | '/api/public/version'
+    | '/api/public/dreams/$id'
+    | '/api/public/dreams/$id/interpret'
   id:
     | '__root__'
     | '/'
@@ -109,6 +165,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/api/public/account'
+    | '/api/public/dreams'
+    | '/api/public/version'
+    | '/api/public/dreams/$id'
+    | '/api/public/dreams/$id/interpret'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +180,9 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiDreamChatRoute: typeof ApiDreamChatRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicDreamsRoute: typeof ApiPublicDreamsRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,8 +236,66 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDreamChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dreams': {
+      id: '/api/public/dreams'
+      path: '/api/public/dreams'
+      fullPath: '/api/public/dreams'
+      preLoaderRoute: typeof ApiPublicDreamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dreams/$id': {
+      id: '/api/public/dreams/$id'
+      path: '/$id'
+      fullPath: '/api/public/dreams/$id'
+      preLoaderRoute: typeof ApiPublicDreamsIdRouteImport
+      parentRoute: typeof ApiPublicDreamsRoute
+    }
+    '/api/public/dreams/$id/interpret': {
+      id: '/api/public/dreams/$id/interpret'
+      path: '/interpret'
+      fullPath: '/api/public/dreams/$id/interpret'
+      preLoaderRoute: typeof ApiPublicDreamsIdInterpretRouteImport
+      parentRoute: typeof ApiPublicDreamsIdRoute
+    }
   }
 }
+
+interface ApiPublicDreamsIdRouteChildren {
+  ApiPublicDreamsIdInterpretRoute: typeof ApiPublicDreamsIdInterpretRoute
+}
+
+const ApiPublicDreamsIdRouteChildren: ApiPublicDreamsIdRouteChildren = {
+  ApiPublicDreamsIdInterpretRoute: ApiPublicDreamsIdInterpretRoute,
+}
+
+const ApiPublicDreamsIdRouteWithChildren =
+  ApiPublicDreamsIdRoute._addFileChildren(ApiPublicDreamsIdRouteChildren)
+
+interface ApiPublicDreamsRouteChildren {
+  ApiPublicDreamsIdRoute: typeof ApiPublicDreamsIdRouteWithChildren
+}
+
+const ApiPublicDreamsRouteChildren: ApiPublicDreamsRouteChildren = {
+  ApiPublicDreamsIdRoute: ApiPublicDreamsIdRouteWithChildren,
+}
+
+const ApiPublicDreamsRouteWithChildren = ApiPublicDreamsRoute._addFileChildren(
+  ApiPublicDreamsRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -183,6 +305,9 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiDreamChatRoute: ApiDreamChatRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicDreamsRoute: ApiPublicDreamsRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

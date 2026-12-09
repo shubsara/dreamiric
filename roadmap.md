@@ -9,8 +9,10 @@
 # iPhone app (shares accounts, dreams and Pro status with the website)
 - [x] Phone app created beside the website with Dreamiric's name, night colours and microphone permission message.
 - [x] First screen: write or speak a dream; draft kept on the phone; record, play back, discard (checked in Quick view only).
-- [ ] Connect the phone app to Dreamiric accounts and data — waits on the phone's account connection file, which Lovable generates at the start of the next message. Then: install the phone API client and sign-in helpers, sign-in screen, account deletion, privacy screen.
-- [ ] Journal list, save + interpret a dream (incl. sending a spoken dream for transcription), dream detail with chat, Pro screen showing shared Pro status.
-- [ ] Test sign-in, voice recording, dream chat and the Pro screen in Quick view and on the iPhone simulator.
+- [x] Phone app connected to Dreamiric accounts: sign in with email and password or Google, create account, sign out, delete account, privacy screen.
+- [x] Journal tab (dreams from the website and the phone), save a written dream and interpret it, dream screen with painting and symbols, You tab with shared Pro status and free-dream count (checked in Quick view with temporary test accounts).
+- [ ] Send a spoken dream for transcription from the phone (recordings stay on the phone for now) and dream chat on the dream screen.
+- [ ] Check on the iPhone simulator: sign-in (incl. Google), voice recording, saving a dream. Awaiting the owner: sign in with the real account, and a real Google sign-in.
 - [ ] Replace the placeholder app icon with a Dreamiric icon.
-- [ ] Awaiting the owner: Apple in-app purchase setup (App Store Connect subscription products + purchase module at publish time); Razorpay cannot be used inside the iPhone app.
+- [ ] Awaiting the owner: Apple in-app purchase setup (App Store Connect subscription products + purchase module at publish time); Razorpay cannot be used inside the iPhone app. App Store review also expects Sign in with Apple beside Google, which cannot be built here yet.
+- [ ] Publish the website before any store build, so the published site serves the phone app's connections.
