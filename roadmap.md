@@ -11,8 +11,9 @@
 - [x] First screen: write or speak a dream; draft kept on the phone; record, play back, discard (checked in Quick view only).
 - [x] Phone app connected to Dreamiric accounts: sign in with email and password or Google, create account, sign out, delete account, privacy screen.
 - [x] Journal tab (dreams from the website and the phone), save a written dream and interpret it, dream screen with painting and symbols, You tab with shared Pro status and free-dream count (checked in Quick view with temporary test accounts).
-- [ ] Send a spoken dream for transcription from the phone (recordings stay on the phone for now) and dream chat on the dream screen.
-- [ ] Check on the iPhone simulator: sign-in (incl. Google), voice recording, saving a dream. Awaiting the owner: sign in with the real account, and a real Google sign-in.
+- [x] Dream chat in the phone app: "Explore symbols" on an interpreted dream, questions suggested from its symbols, same conversation as the website (checked in Quick view with a temporary test account).
+- [ ] Send a spoken dream for transcription from the phone (recordings stay on the phone for now).
+- [ ] Check on the iPhone simulator: sign-in (incl. Google), voice recording, saving a dream, dream chat with the keyboard open. Awaiting the owner: sign in with the real account, and a real Google sign-in.
 - [ ] Replace the placeholder app icon with a Dreamiric icon.
 - [ ] Awaiting the owner: Apple in-app purchase setup (App Store Connect subscription products + purchase module at publish time); Razorpay cannot be used inside the iPhone app. App Store review also expects Sign in with Apple beside Google, which cannot be built here yet.
 - [ ] Publish the website before any store build, so the published site serves the phone app's connections.

@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -55,7 +55,7 @@ export default function DreamScreen() {
   return (
     <View className="flex-1 bg-background">
       <ScreenHeader />
-      <ScrollView contentContainerStyle={[readable, { paddingHorizontal: 20, paddingTop: 8, paddingBottom: insets.bottom + 32 }]}>
+      <ScrollView contentContainerStyle={[readable, { paddingHorizontal: 20, paddingTop: 8, paddingBottom: state.status === "ready" && state.dream.interpretation ? 24 : insets.bottom + 32 }]}>
         {state.status === "loading" ? (
           <View accessibilityLabel="Loading this dream" className="gap-item">
             <View className="h-[40px] w-3/4 rounded-control bg-muted" />
@@ -141,6 +141,11 @@ export default function DreamScreen() {
           </View>
         )}
       </ScrollView>
+      {state.status === "ready" && state.dream.interpretation ? (
+        <View className="px-margin pt-stack" style={[readable, { paddingBottom: insets.bottom + 12 }]}>
+          <Button onPress={() => router.push({ pathname: "/dream-chat/[id]", params: { id } })}>Explore symbols</Button>
+        </View>
+      ) : null}
     </View>
   );
 }

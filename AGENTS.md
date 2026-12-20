@@ -18,3 +18,4 @@
 - Pro status and the free-dream limit are decided in `src/lib/pro-status.ts` (tested); the phone reads them through the account operation, never from tables. Why: the phone and the website must agree on who is Pro.
 - The phone's tabs are declared once in `expo/lib/tabs.ts` and both tab layouts map over it; tab screens pad with `useTabScreenInsets()`. Why: Quick view and the phones must not drift.
 - The phone app shows plan status only and never links or points to web checkout. Why: App Store guideline 3.1.1.
+- The dream chat guide (prompt and model) lives in `src/lib/dream-chat.server.ts`; the website route streams it and the phone operation returns the whole reply. Why: the phone's generated client carries JSON only, and both must discuss a dream the same way.

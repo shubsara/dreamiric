@@ -115,6 +115,22 @@ export function interpretDream(input: InterpretDreamInput): Promise<InterpretDre
   return api.post<InterpretDreamOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}/interpret`, rest);
 }
 
+export interface ListDreamMessagesInput {
+  id: string;
+}
+export interface ListDreamMessagesOutput {
+  messages: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    content: string;
+    createdAt: string;
+  }[];
+}
+export function listDreamMessages(input: ListDreamMessagesInput): Promise<ListDreamMessagesOutput> {
+  const { id, ...rest } = input;
+  return api.get<ListDreamMessagesOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}/messages` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"messages":{"items":{"props":{"role":{"enum":["user","assistant"]}}}}}}) as ListDreamMessagesOutput);
+}
+
 export interface ListDreamsOutput {
   dreams: {
     id: string;
@@ -128,4 +144,27 @@ export interface ListDreamsOutput {
 }
 export function listDreams(): Promise<ListDreamsOutput> {
   return api.get<ListDreamsOutput>(`/api/public/dreams`);
+}
+
+export interface SendDreamMessageInput {
+  id: string;
+  message: string;
+}
+export interface SendDreamMessageOutput {
+  question: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    content: string;
+    createdAt: string;
+  };
+  reply: {
+    id: string;
+    role: "user" | "assistant" | "__unknown__";
+    content: string;
+    createdAt: string;
+  };
+}
+export function sendDreamMessage(input: SendDreamMessageInput): Promise<SendDreamMessageOutput> {
+  const { id, ...rest } = input;
+  return api.post<SendDreamMessageOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}/messages`, rest).then((data) => _knownEnums(data, {"props":{"question":{"props":{"role":{"enum":["user","assistant"]}}},"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendDreamMessageOutput);
 }

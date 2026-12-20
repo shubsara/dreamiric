@@ -21,6 +21,7 @@ import { Route as ApiPublicDreamsRouteImport } from './routes/api/public/dreams'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicDreamsIdRouteImport } from './routes/api/public/dreams.$id'
 import { Route as ApiPublicDreamsIdInterpretRouteImport } from './routes/api/public/dreams.$id.interpret'
+import { Route as ApiPublicDreamsIdMessagesRouteImport } from './routes/api/public/dreams.$id.messages'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -83,6 +84,12 @@ const ApiPublicDreamsIdInterpretRoute =
     path: '/interpret',
     getParentRoute: () => ApiPublicDreamsIdRoute,
   } as any)
+const ApiPublicDreamsIdMessagesRoute =
+  ApiPublicDreamsIdMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => ApiPublicDreamsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
+  '/api/public/dreams/$id/messages': typeof ApiPublicDreamsIdMessagesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,6 +119,7 @@ export interface FileRoutesByTo {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
+  '/api/public/dreams/$id/messages': typeof ApiPublicDreamsIdMessagesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,6 +135,7 @@ export interface FileRoutesById {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
+  '/api/public/dreams/$id/messages': typeof ApiPublicDreamsIdMessagesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
+    | '/api/public/dreams/$id/messages'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
+    | '/api/public/dreams/$id/messages'
   id:
     | '__root__'
     | '/'
@@ -170,6 +182,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
+    | '/api/public/dreams/$id/messages'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -271,15 +284,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDreamsIdInterpretRouteImport
       parentRoute: typeof ApiPublicDreamsIdRoute
     }
+    '/api/public/dreams/$id/messages': {
+      id: '/api/public/dreams/$id/messages'
+      path: '/messages'
+      fullPath: '/api/public/dreams/$id/messages'
+      preLoaderRoute: typeof ApiPublicDreamsIdMessagesRouteImport
+      parentRoute: typeof ApiPublicDreamsIdRoute
+    }
   }
 }
 
 interface ApiPublicDreamsIdRouteChildren {
   ApiPublicDreamsIdInterpretRoute: typeof ApiPublicDreamsIdInterpretRoute
+  ApiPublicDreamsIdMessagesRoute: typeof ApiPublicDreamsIdMessagesRoute
 }
 
 const ApiPublicDreamsIdRouteChildren: ApiPublicDreamsIdRouteChildren = {
   ApiPublicDreamsIdInterpretRoute: ApiPublicDreamsIdInterpretRoute,
+  ApiPublicDreamsIdMessagesRoute: ApiPublicDreamsIdMessagesRoute,
 }
 
 const ApiPublicDreamsIdRouteWithChildren =

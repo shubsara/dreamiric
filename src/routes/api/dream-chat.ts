@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { DREAM_CHAT_MODEL, dreamChatSystemPrompt } from "@/lib/dream-chat.server";
 import { AI_GATEWAY_URL, HttpError, requireEnv, requireUser } from "@/lib/supabase-auth.server";
 
 // Streams the "Explore Symbols" chat reply. Replaces the dream-chat edge function.
@@ -51,19 +52,7 @@ export const Route = createFileRoute("/api/dream-chat")({
             .order("created_at", { ascending: true });
 
           const messages = [
-            {
-              role: "system",
-              content: `You are a depth psychology guide specializing in Jungian dream analysis and symbol interpretation. 
-        You are helping someone explore their dream with curiosity, empathy, and psychological insight.
-        
-        The dream they had: "${dreamText}"
-        
-        Initial interpretation: "${interpretation || "Not yet analyzed"}"
-        
-        Guide them to understand the symbols, archetypes, and unconscious messages in their dream. 
-        Ask clarifying questions when helpful. Be poetic but clear. Draw from Jung, Campbell, Hillman, and other depth psychologists.
-        Keep responses conversational and supportive, typically 2-4 paragraphs maximum.`,
-            },
+            { role: "system", content: dreamChatSystemPrompt(dreamText, interpretation) },
             ...(history || []).map((msg) => ({ role: msg.role, content: msg.content })),
             { role: "user", content: message },
           ];
@@ -83,7 +72,7 @@ export const Route = createFileRoute("/api/dream-chat")({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              model: "google/gemini-3-flash-preview",
+              model: DREAM_CHAT_MODEL,
               messages,
               stream: true,
             }),
