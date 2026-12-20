@@ -7,7 +7,7 @@ import { VoiceRecorder } from "@/components/dream/VoiceRecorder";
 import { SegmentedControl } from "@/components/native";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { createDream } from "@/lib/api.gen";
+import { ApiError, createDream } from "@/lib/api.gen";
 import { apiMessage } from "@/lib/api-message";
 import { Audio } from "@/lib/audio";
 import { type Draft, type DraftMode, emptyDraft, loadDraft, saveDraft } from "@/lib/draft";
@@ -81,7 +81,14 @@ export default function CaptureScreen() {
       success();
       router.push({ pathname: "/dream/[id]", params: { id: dream.id, fresh: "1" } });
     } catch (error) {
-      toast.show({ message: apiMessage(error, "Couldn't reach your journal. Your dream is still kept on this phone.") });
+      toast.show({
+        message: apiMessage(error, "Couldn't reach your journal. Your dream is still kept on this phone."),
+        // The server answers 403 when the free dreams are used; the dream stays as a draft meanwhile.
+        action:
+          error instanceof ApiError && error.status === 403
+            ? { label: "See Pro", onPress: () => router.push("/pro") }
+            : undefined,
+      });
     } finally {
       setSaving(false);
     }
