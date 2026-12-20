@@ -12,6 +12,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { ProStoreSync } from "../components/ProStoreSync";
 import { WelcomeGate } from "../components/WelcomeGate";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
@@ -107,8 +108,10 @@ export default function RootLayout() {
                       <Stack.Screen name="(tabs)" />
                       <Stack.Screen name="sign-in" options={{ presentation: "modal" }} />
                       <Stack.Screen name="welcome" options={{ presentation: "fullScreenModal" }} />
+                      <Stack.Screen name="pro" options={{ presentation: "modal" }} />
                     </Stack>
                     <WelcomeGate />
+                    <ProStoreSync />
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />

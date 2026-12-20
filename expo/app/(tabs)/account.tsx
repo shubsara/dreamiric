@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Linking, Pressable, ScrollView, View } from "react-native";
 
 import { EmptyState } from "@/components/native";
 import { Button } from "@/components/ui/Button";
@@ -123,6 +123,11 @@ function PlanCard({ account }: { account: GetAccountOutput }) {
           Every dream is kept, on this phone and on the website. {account.dreamCount}{" "}
           {account.dreamCount === 1 ? "dream" : "dreams"} so far.
         </Text>
+        {account.managedByApple ? (
+          <Button variant="tinted" onPress={() => void Linking.openURL("https://apps.apple.com/account/subscriptions")}>
+            Manage subscription
+          </Button>
+        ) : null}
       </View>
     );
   }
@@ -143,9 +148,10 @@ function PlanCard({ account }: { account: GetAccountOutput }) {
       </View>
       <Text className="text-[15px] leading-[21px] text-muted-foreground">
         {used >= account.freeLimit
-          ? "Your free dreams are used. A Pro plan on this account is recognised here as soon as it is active."
-          : "A Pro plan on this account is recognised here as soon as it is active."}
+          ? "Your free dreams are used. Dreamiric Pro keeps every dream from here on."
+          : "Dreamiric Pro keeps every dream, with no limit."}
       </Text>
+      <Button onPress={() => router.push("/pro")}>See Dreamiric Pro</Button>
     </View>
   );
 }

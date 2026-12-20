@@ -16,12 +16,14 @@ export const Route = createFileRoute("/api/public/account")({
           proUntil: z.iso.datetime({ offset: true }).nullable(),
           dreamCount: z.number().int(),
           freeLimit: z.number().int(),
+          // True when the active plan was bought in the App Store and is managed in the phone's subscription settings.
+          managedByApple: z.boolean(),
         }),
         handler: async ({ supabase, userId }) => {
           const [subscriptions, dreams] = await Promise.all([
             supabase
               .from("subscriptions")
-              .select("plan, status, expires_at")
+              .select("plan, status, expires_at, provider")
               .eq("user_id", userId)
               .eq("status", "active")
               .order("created_at", { ascending: false }),
@@ -37,6 +39,7 @@ export const Route = createFileRoute("/api/public/account")({
             proUntil: active?.expires_at ? new Date(active.expires_at).toISOString() : null,
             dreamCount: dreams.count ?? 0,
             freeLimit: FREE_DREAM_LIMIT,
+            managedByApple: active?.provider === "apple",
           };
         },
       }),

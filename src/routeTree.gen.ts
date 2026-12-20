@@ -17,7 +17,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiDreamChatRouteImport } from './routes/api/dream-chat'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicAppleNotificationsRouteImport } from './routes/api/public/apple-notifications'
 import { Route as ApiPublicDreamsRouteImport } from './routes/api/public/dreams'
+import { Route as ApiPublicProRouteImport } from './routes/api/public/pro'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicDreamsIdRouteImport } from './routes/api/public/dreams.$id'
 import { Route as ApiPublicDreamsIdInterpretRouteImport } from './routes/api/public/dreams.$id.interpret'
@@ -63,9 +65,20 @@ const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
   path: '/api/public/account',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppleNotificationsRoute =
+  ApiPublicAppleNotificationsRouteImport.update({
+    id: '/api/public/apple-notifications',
+    path: '/api/public/apple-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicDreamsRoute = ApiPublicDreamsRouteImport.update({
   id: '/api/public/dreams',
   path: '/api/public/dreams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProRoute = ApiPublicProRouteImport.update({
+  id: '/api/public/pro',
+  path: '/api/public/pro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -100,7 +113,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
   '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/pro': typeof ApiPublicProRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
@@ -115,7 +130,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
   '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/pro': typeof ApiPublicProRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
@@ -131,7 +148,9 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
   '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
+  '/api/public/pro': typeof ApiPublicProRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/dreams/$id': typeof ApiPublicDreamsIdRouteWithChildren
   '/api/public/dreams/$id/interpret': typeof ApiPublicDreamsIdInterpretRoute
@@ -148,7 +167,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/api/dream-chat'
     | '/api/public/account'
+    | '/api/public/apple-notifications'
     | '/api/public/dreams'
+    | '/api/public/pro'
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
@@ -163,7 +184,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/api/dream-chat'
     | '/api/public/account'
+    | '/api/public/apple-notifications'
     | '/api/public/dreams'
+    | '/api/public/pro'
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
@@ -178,7 +201,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/api/dream-chat'
     | '/api/public/account'
+    | '/api/public/apple-notifications'
     | '/api/public/dreams'
+    | '/api/public/pro'
     | '/api/public/version'
     | '/api/public/dreams/$id'
     | '/api/public/dreams/$id/interpret'
@@ -194,7 +219,9 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiDreamChatRoute: typeof ApiDreamChatRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicAppleNotificationsRoute: typeof ApiPublicAppleNotificationsRoute
   ApiPublicDreamsRoute: typeof ApiPublicDreamsRouteWithChildren
+  ApiPublicProRoute: typeof ApiPublicProRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -256,11 +283,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/apple-notifications': {
+      id: '/api/public/apple-notifications'
+      path: '/api/public/apple-notifications'
+      fullPath: '/api/public/apple-notifications'
+      preLoaderRoute: typeof ApiPublicAppleNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/dreams': {
       id: '/api/public/dreams'
       path: '/api/public/dreams'
       fullPath: '/api/public/dreams'
       preLoaderRoute: typeof ApiPublicDreamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/pro': {
+      id: '/api/public/pro'
+      path: '/api/public/pro'
+      fullPath: '/api/public/pro'
+      preLoaderRoute: typeof ApiPublicProRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/version': {
@@ -328,7 +369,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ApiDreamChatRoute: ApiDreamChatRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicAppleNotificationsRoute: ApiPublicAppleNotificationsRoute,
   ApiPublicDreamsRoute: ApiPublicDreamsRouteWithChildren,
+  ApiPublicProRoute: ApiPublicProRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport

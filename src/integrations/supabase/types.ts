@@ -124,11 +124,15 @@ export type Database = {
       subscriptions: {
         Row: {
           amount: number
+          apple_environment: string | null
+          apple_original_transaction_id: string | null
+          apple_product_id: string | null
           created_at: string
           currency: string
           expires_at: string | null
           id: string
           plan: string
+          provider: string
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
           razorpay_signature: string | null
@@ -139,11 +143,15 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount: number
+          apple_environment?: string | null
+          apple_original_transaction_id?: string | null
+          apple_product_id?: string | null
           created_at?: string
           currency?: string
           expires_at?: string | null
           id?: string
           plan: string
+          provider?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           razorpay_signature?: string | null
@@ -153,11 +161,15 @@ export type Database = {
         }
         Update: {
           amount?: number
+          apple_environment?: string | null
+          apple_original_transaction_id?: string | null
+          apple_product_id?: string | null
           created_at?: string
           currency?: string
           expires_at?: string | null
           id?: string
           plan?: string
+          provider?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           razorpay_signature?: string | null

@@ -15,5 +15,7 @@
 - [ ] Send a spoken dream for transcription from the phone (recordings stay on the phone for now).
 - [ ] Check on the iPhone simulator: sign-in (incl. Google), voice recording, saving a dream, dream chat with the keyboard open. Awaiting the owner: sign in with the real account, and a real Google sign-in.
 - [ ] Replace the placeholder app icon with a Dreamiric icon.
-- [ ] Awaiting the owner: Apple in-app purchase setup (App Store Connect subscription products + purchase module at publish time); Razorpay cannot be used inside the iPhone app. App Store review also expects Sign in with Apple beside Google, which cannot be built here yet.
+- [x] Dreamiric Pro through the App Store: Pro screen with the store's prices, Subscribe, Restore purchases, Manage subscription; the server accepts only purchases signed by Apple and records them as Pro for the website too (purchase check tested; screens checked in Quick view, where buying is unavailable).
+- [ ] Awaiting the owner in App Store Connect: Paid Apps agreement, subscription group with `dreamiric_pro_monthly` and `dreamiric_pro_annual`, App Store Server Notifications URL, sandbox tester. Then a real sandbox purchase, renewal, restore and refund on an iPhone.
+- [ ] App Store review also expects Sign in with Apple beside Google, which cannot be built here yet.
 - [ ] Publish the website before any store build, so the published site serves the phone app's connections.

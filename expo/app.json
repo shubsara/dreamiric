@@ -36,7 +36,8 @@
           "microphonePermission": "Dreamiric uses the microphone so you can speak a dream aloud and have it written into your journal.",
           "enableBackgroundPlayback": false
         }
-      ]
+      ],
+      "expo-iap"
     ],
     "android": {
       "package": "app.lovable.dreamweaverai.xgmpxh"

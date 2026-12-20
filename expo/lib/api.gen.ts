@@ -68,6 +68,7 @@ export interface GetAccountOutput {
   proUntil: string | null;
   dreamCount: number;
   freeLimit: number;
+  managedByApple: boolean;
 }
 export function getAccount(): Promise<GetAccountOutput> {
   return api.get<GetAccountOutput>(`/api/public/account`);
@@ -92,6 +93,16 @@ export interface GetDreamOutput {
 export function getDream(input: GetDreamInput): Promise<GetDreamOutput> {
   const { id, ...rest } = input;
   return api.get<GetDreamOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetProOfferOutput {
+  plans: {
+    plan: string;
+    appleProductId: string;
+  }[];
+}
+export function getProOffer(): Promise<GetProOfferOutput> {
+  return api.get<GetProOfferOutput>(`/api/public/pro`);
 }
 
 export interface InterpretDreamInput {
@@ -167,4 +178,18 @@ export interface SendDreamMessageOutput {
 export function sendDreamMessage(input: SendDreamMessageInput): Promise<SendDreamMessageOutput> {
   const { id, ...rest } = input;
   return api.post<SendDreamMessageOutput>(`/api/public/dreams/${encodeURIComponent(String(id))}/messages`, rest).then((data) => _knownEnums(data, {"props":{"question":{"props":{"role":{"enum":["user","assistant"]}}},"reply":{"props":{"role":{"enum":["user","assistant"]}}}}}) as SendDreamMessageOutput);
+}
+
+export interface SyncApplePurchasesInput {
+  /**
+   * @minItems 1
+   * @maxItems 20
+   */
+  transactions: string[];
+}
+export interface SyncApplePurchasesOutput {
+  accepted: number;
+}
+export function syncApplePurchases(input: SyncApplePurchasesInput): Promise<SyncApplePurchasesOutput> {
+  return api.post<SyncApplePurchasesOutput>(`/api/public/pro`, input);
 }

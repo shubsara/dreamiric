@@ -54,6 +54,10 @@ export default function DeleteAccountScreen() {
           <Text className="text-[17px] leading-[26px] text-muted-foreground">
             Records of past payments are kept where the law requires them.
           </Text>
+          <Text className="text-[17px] leading-[26px] text-muted-foreground">
+            Deleting your account does not cancel a Dreamiric Pro subscription bought through the App Store. Cancel it
+            first in your App Store subscriptions, or it keeps renewing.
+          </Text>
           {problem ? (
             <Text accessibilityRole="alert" className="text-[15px] leading-[21px] text-destructive">
               {problem}

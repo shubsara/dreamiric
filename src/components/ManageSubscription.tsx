@@ -10,6 +10,7 @@ interface Subscription {
   currency: string;
   created_at: string;
   expires_at: string | null;
+  provider: string;
 }
 
 export function ManageSubscription() {
@@ -22,7 +23,7 @@ export function ManageSubscription() {
     (async () => {
       const { data } = await supabase
         .from("subscriptions")
-        .select("plan, status, amount, currency, created_at, expires_at")
+        .select("plan, status, amount, currency, created_at, expires_at, provider")
         .eq("user_id", user.id)
         .eq("status", "active")
         .order("created_at", { ascending: false })
@@ -41,7 +42,8 @@ export function ManageSubscription() {
 
   const planLabel = sub.plan === "annual" ? "Annual" : "Monthly";
   const priceLabel =
-    sub.plan === "annual" ? `₹${(sub.amount / 100).toLocaleString()}/yr` : `₹${(sub.amount / 100).toLocaleString()}/mo`;
+    // A plan bought in the iPhone app is billed by Apple, in the buyer's own currency.
+    sub.provider === "apple" ? "App Store" : sub.plan === "annual" ? `₹${(sub.amount / 100).toLocaleString()}/yr` : `₹${(sub.amount / 100).toLocaleString()}/mo`;
   const expiresDate = sub.expires_at
     ? new Date(sub.expires_at).toLocaleDateString("en-IN", {
         day: "numeric",
