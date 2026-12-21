@@ -1,0 +1,12 @@
+{
+  "configVersion": 0,
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Dreamiric",
+        "shortDescription": "Dream Journal & subconscious Analysis App",
+        "fullDescription": "Dreamiric let you record or write your dream and on that basis analyse what your subconscious minds is trying to say. Our Analysis is based on Jungian Theory."
+      }
+    }
+  }
+}
