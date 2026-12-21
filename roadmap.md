@@ -19,3 +19,6 @@
 - [ ] Awaiting the owner in App Store Connect: Paid Apps agreement, subscription group with `dreamiric_pro_monthly` and `dreamiric_pro_annual`, App Store Server Notifications URL, sandbox tester. Then a real sandbox purchase, renewal, restore and refund on an iPhone.
 - [ ] App Store review also expects Sign in with Apple beside Google, which cannot be built here yet.
 - [ ] Publish the website before any store build, so the published site serves the phone app's connections.
+
+# Google Play listing
+- [x] Two Google Play screenshots (1080x1920) in `expo/assets/play/`, captured on Android with made-up dreams (sample-data mode in `expo/lib/sample-data.ts`). Play can only promote the app with at least 4.

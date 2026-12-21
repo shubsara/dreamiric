@@ -8,6 +8,7 @@ import { Text } from "@/components/ui/Text";
 import { type GetAccountOutput, getAccount } from "@/lib/api.gen";
 import { apiMessage } from "@/lib/api-message";
 import { readable } from "@/lib/layout";
+import { sampleAccount, sampleUser, useSampleData } from "@/lib/sample-data";
 import { signOut, useSession } from "@/lib/supabase-auth";
 import { useTabScreenInsets } from "@/lib/tab-insets";
 
@@ -18,19 +19,22 @@ const planNames: Record<string, string> = { monthly: "Monthly", annual: "Annual"
 /** Who is signed in, and the plan they hold: the same Pro status as on the website. */
 export default function AccountScreen() {
   const insets = useTabScreenInsets();
-  const { session, loading: sessionLoading } = useSession();
+  const sample = useSampleData();
+  const { session, loading: realSessionLoading } = useSession();
+  const sessionLoading = realSessionLoading && !sample;
   const [state, setState] = useState<State>({ status: "loading" });
-  const userId = session?.user.id;
+  const userId = sample ? sampleUser.id : session?.user.id;
+  const email = sample ? sampleUser.email : session?.user.email;
 
   const load = useCallback(async () => {
     try {
-      setState({ status: "ready", account: await getAccount() });
+      setState({ status: "ready", account: sample ? sampleAccount : await getAccount() });
     } catch (error) {
       setState((current) =>
         current.status === "ready" ? current : { status: "failed", message: apiMessage(error, "Your plan couldn't be loaded.") },
       );
     }
-  }, []);
+  }, [sample]);
 
   useFocusEffect(
     useCallback(() => {
@@ -61,7 +65,7 @@ export default function AccountScreen() {
 
       {sessionLoading ? (
         <View accessibilityLabel="Loading your account" className="h-[132px] rounded-card bg-muted" />
-      ) : !session ? (
+      ) : !userId ? (
         <>
           <EmptyState
             title="Sign in to Dreamiric"
@@ -75,7 +79,7 @@ export default function AccountScreen() {
           <View className="gap-inline">
             <Text className="text-[13px] leading-[18px] text-muted-foreground">Signed in as</Text>
             <Text selectable className="text-[17px] leading-[22px] text-foreground">
-              {session.user.email ?? "your Dreamiric account"}
+              {email ?? "your Dreamiric account"}
             </Text>
           </View>
 

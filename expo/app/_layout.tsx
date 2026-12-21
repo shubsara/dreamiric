@@ -13,6 +13,7 @@ import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { ProStoreSync } from "../components/ProStoreSync";
+import { SampleDataGate } from "../components/SampleDataGate";
 import { WelcomeGate } from "../components/WelcomeGate";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
@@ -110,6 +111,7 @@ export default function RootLayout() {
                       <Stack.Screen name="welcome" options={{ presentation: "fullScreenModal" }} />
                       <Stack.Screen name="pro" options={{ presentation: "modal" }} />
                     </Stack>
+                    <SampleDataGate />
                     <WelcomeGate />
                     <ProStoreSync />
                   </LovableApiGate>

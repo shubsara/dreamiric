@@ -12,6 +12,7 @@ import { getDream, type GetDreamOutput, listDreamMessages, sendDreamMessage } fr
 import { apiMessage } from "@/lib/api-message";
 import { plainReply, starterQuestions } from "@/lib/chat-text";
 import { readable } from "@/lib/layout";
+import { sampleDream, sampleMessages, useSampleData } from "@/lib/sample-data";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
@@ -26,6 +27,7 @@ export default function DreamChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
+  const sample = useSampleData();
   const list = useRef<FlatList<Bubble>>(null);
   const [state, setState] = useState<State>({ status: "loading" });
   const [messages, setMessages] = useState<Bubble[]>([]);
@@ -36,14 +38,16 @@ export default function DreamChatScreen() {
   const load = useCallback(async () => {
     setState({ status: "loading" });
     try {
-      const [dream, conversation] = await Promise.all([getDream({ id }), listDreamMessages({ id })]);
+      const [dream, conversation] = sample
+        ? [sampleDream(id), { messages: sampleMessages(id) }]
+        : await Promise.all([getDream({ id }), listDreamMessages({ id })]);
       // A role this build doesn't know is shown as the guide's.
       setMessages(conversation.messages.map((m) => ({ id: m.id, mine: m.role === "user", content: m.content })));
       setState({ status: "ready", dream });
     } catch (error) {
       setState({ status: "failed", message: apiMessage(error, "This conversation couldn't be loaded.") });
     }
-  }, [id]);
+  }, [id, sample]);
 
   useEffect(() => {
     void load();

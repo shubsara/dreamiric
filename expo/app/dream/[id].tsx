@@ -10,6 +10,7 @@ import { Text } from "@/components/ui/Text";
 import { type GetDreamOutput, getDream, interpretDream } from "@/lib/api.gen";
 import { apiMessage, formatDreamDate } from "@/lib/api-message";
 import { readable } from "@/lib/layout";
+import { sampleDream, useSampleData } from "@/lib/sample-data";
 import { useThemeColors } from "@/lib/theme";
 
 type State = { status: "loading" } | { status: "ready"; dream: GetDreamOutput } | { status: "failed"; message: string };
@@ -20,6 +21,7 @@ export default function DreamScreen() {
   const { id, fresh } = useLocalSearchParams<{ id: string; fresh?: string }>();
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
+  const sample = useSampleData();
   const [state, setState] = useState<State>({ status: "loading" });
   const [reading, setReading] = useState<Reading>("idle");
   const started = useRef(false);
@@ -37,7 +39,7 @@ export default function DreamScreen() {
   const load = useCallback(async () => {
     setState({ status: "loading" });
     try {
-      const dream = await getDream({ id });
+      const dream = sample ? sampleDream(id) : await getDream({ id });
       setState({ status: "ready", dream });
       if (fresh === "1" && dream.interpretation === null && !started.current) {
         started.current = true;
@@ -46,7 +48,7 @@ export default function DreamScreen() {
     } catch (error) {
       setState({ status: "failed", message: apiMessage(error, "This dream couldn't be loaded.") });
     }
-  }, [id, fresh, interpret]);
+  }, [id, fresh, interpret, sample]);
 
   useEffect(() => {
     void load();

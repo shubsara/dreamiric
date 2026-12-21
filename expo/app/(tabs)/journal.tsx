@@ -9,6 +9,7 @@ import { Text } from "@/components/ui/Text";
 import { type ListDreamsOutput, listDreams } from "@/lib/api.gen";
 import { apiMessage, formatDreamDate } from "@/lib/api-message";
 import { readable } from "@/lib/layout";
+import { sampleDreams, sampleUser, useSampleData } from "@/lib/sample-data";
 import { useSession } from "@/lib/supabase-auth";
 import { useTabScreenInsets } from "@/lib/tab-insets";
 import { useThemeColors } from "@/lib/theme";
@@ -20,14 +21,16 @@ type State = { status: "loading" } | { status: "ready"; dreams: DreamSummary[] }
 export default function JournalScreen() {
   const insets = useTabScreenInsets();
   const colors = useThemeColors();
-  const { session, loading: sessionLoading } = useSession();
+  const sample = useSampleData();
+  const { session, loading: realSessionLoading } = useSession();
+  const sessionLoading = realSessionLoading && !sample;
   const [state, setState] = useState<State>({ status: "loading" });
   const [refreshing, setRefreshing] = useState(false);
-  const userId = session?.user.id;
+  const userId = sample ? sampleUser.id : session?.user.id;
 
   const load = useCallback(async () => {
     try {
-      const { dreams } = await listDreams();
+      const dreams = sample ? sampleDreams() : (await listDreams()).dreams;
       setState({ status: "ready", dreams });
     } catch (error) {
       // A list already on screen stays; only an empty screen turns into the failure state.
@@ -35,7 +38,7 @@ export default function JournalScreen() {
         current.status === "ready" ? current : { status: "failed", message: apiMessage(error, "Your journal couldn't be loaded.") },
       );
     }
-  }, []);
+  }, [sample]);
 
   useFocusEffect(
     useCallback(() => {
