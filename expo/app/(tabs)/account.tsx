@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, View } from "react-native";
 
 import { EmptyState } from "@/components/native";
@@ -20,6 +20,7 @@ const planNames: Record<string, string> = { monthly: "Monthly", annual: "Annual"
 export default function AccountScreen() {
   const insets = useTabScreenInsets();
   const sample = useSampleData();
+  const latestLoad = useRef(0);
   const { session, loading: realSessionLoading } = useSession();
   const sessionLoading = realSessionLoading && !sample;
   const [state, setState] = useState<State>({ status: "loading" });
@@ -27,9 +28,14 @@ export default function AccountScreen() {
   const email = sample ? sampleUser.email : session?.user.email;
 
   const load = useCallback(async () => {
+    // A newer load (such as sample data turning on) wins over an older request still in flight.
+    const run = ++latestLoad.current;
     try {
-      setState({ status: "ready", account: sample ? sampleAccount : await getAccount() });
+      const account = sample ? sampleAccount : await getAccount();
+      if (run !== latestLoad.current) return;
+      setState({ status: "ready", account });
     } catch (error) {
+      if (run !== latestLoad.current) return;
       setState((current) =>
         current.status === "ready" ? current : { status: "failed", message: apiMessage(error, "Your plan couldn't be loaded.") },
       );

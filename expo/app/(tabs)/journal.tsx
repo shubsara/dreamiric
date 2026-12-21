@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { FlatList, Pressable, RefreshControl, View } from "react-native";
 
 import { EmptyState } from "@/components/native";
@@ -22,6 +22,7 @@ export default function JournalScreen() {
   const insets = useTabScreenInsets();
   const colors = useThemeColors();
   const sample = useSampleData();
+  const latestLoad = useRef(0);
   const { session, loading: realSessionLoading } = useSession();
   const sessionLoading = realSessionLoading && !sample;
   const [state, setState] = useState<State>({ status: "loading" });
@@ -29,10 +30,14 @@ export default function JournalScreen() {
   const userId = sample ? sampleUser.id : session?.user.id;
 
   const load = useCallback(async () => {
+    // A newer load (such as sample data turning on) wins over an older request still in flight.
+    const run = ++latestLoad.current;
     try {
       const dreams = sample ? sampleDreams() : (await listDreams()).dreams;
+      if (run !== latestLoad.current) return;
       setState({ status: "ready", dreams });
     } catch (error) {
+      if (run !== latestLoad.current) return;
       // A list already on screen stays; only an empty screen turns into the failure state.
       setState((current) =>
         current.status === "ready" ? current : { status: "failed", message: apiMessage(error, "Your journal couldn't be loaded.") },

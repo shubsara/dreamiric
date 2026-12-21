@@ -28,6 +28,7 @@ export default function DreamChatScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const sample = useSampleData();
+  const latestLoad = useRef(0);
   const list = useRef<FlatList<Bubble>>(null);
   const [state, setState] = useState<State>({ status: "loading" });
   const [messages, setMessages] = useState<Bubble[]>([]);
@@ -36,15 +37,19 @@ export default function DreamChatScreen() {
   const [problem, setProblem] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    // A newer load (such as sample data turning on) wins over an older request still in flight.
+    const run = ++latestLoad.current;
     setState({ status: "loading" });
     try {
       const [dream, conversation] = sample
         ? [sampleDream(id), { messages: sampleMessages(id) }]
         : await Promise.all([getDream({ id }), listDreamMessages({ id })]);
+      if (run !== latestLoad.current) return;
       // A role this build doesn't know is shown as the guide's.
       setMessages(conversation.messages.map((m) => ({ id: m.id, mine: m.role === "user", content: m.content })));
       setState({ status: "ready", dream });
     } catch (error) {
+      if (run !== latestLoad.current) return;
       setState({ status: "failed", message: apiMessage(error, "This conversation couldn't be loaded.") });
     }
   }, [id, sample]);

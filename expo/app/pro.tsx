@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Linking, Pressable, ScrollView, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ScreenHeader } from "@/components/ScreenHeader";
@@ -137,7 +137,9 @@ export default function ProScreen() {
               text={
                 offer.account.managedByApple
                   ? "You have Dreamiric Pro. Change or cancel it in your App Store subscriptions."
-                  : "You have Dreamiric Pro on this account. It was bought outside the App Store, so there is nothing to buy here."
+                  : Platform.OS === "ios"
+                    ? "You have Dreamiric Pro on this account. It was bought outside the App Store, so there is nothing to buy here."
+                    : "You have Dreamiric Pro on this account, so every dream is kept."
               }
               action={
                 offer.account.managedByApple
@@ -146,7 +148,13 @@ export default function ProScreen() {
               }
             />
           ) : !storeAvailable ? (
-            <Notice text="Dreamiric Pro is bought in the iPhone app, through the App Store. It isn't available on this device yet." />
+            <Notice
+              text={
+                Platform.OS === "android"
+                  ? "Dreamiric Pro isn't sold in the Android app yet. If your account already has Pro, it works here too."
+                  : "Dreamiric Pro is bought in the iPhone app, through the App Store. It isn't available on this device yet."
+              }
+            />
           ) : offer.plans.length === 0 ? (
             <Notice
               text="The App Store has no Dreamiric Pro plans to offer right now."
@@ -187,13 +195,15 @@ export default function ProScreen() {
           )}
 
           <View className="gap-stack">
-            <Text className="text-[13px] leading-[18px] text-muted-foreground">
-              Payment is charged to your Apple Account. The subscription renews automatically at the price shown unless
+            {storeAvailable ? (
+              <Text className="text-[13px] leading-[18px] text-muted-foreground">
+                Payment is charged to your Apple Account. The subscription renews automatically at the price shown unless
               you cancel at least 24 hours before the end of the current period. Manage or cancel it in your App Store
               account settings.
-            </Text>
+              </Text>
+            ) : null}
             <View className="flex-row gap-inset">
-              <LegalLink label="Terms of use" onPress={() => void Linking.openURL(TERMS_URL)} />
+              {storeAvailable ? <LegalLink label="Terms of use" onPress={() => void Linking.openURL(TERMS_URL)} /> : null}
               <LegalLink label="Privacy policy" onPress={() => router.push("/privacy")} />
             </View>
           </View>

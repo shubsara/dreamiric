@@ -22,6 +22,7 @@ export default function DreamScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const sample = useSampleData();
+  const latestLoad = useRef(0);
   const [state, setState] = useState<State>({ status: "loading" });
   const [reading, setReading] = useState<Reading>("idle");
   const started = useRef(false);
@@ -37,15 +38,19 @@ export default function DreamScreen() {
   }, [id]);
 
   const load = useCallback(async () => {
+    // A newer load (such as sample data turning on) wins over an older request still in flight.
+    const run = ++latestLoad.current;
     setState({ status: "loading" });
     try {
       const dream = sample ? sampleDream(id) : await getDream({ id });
+      if (run !== latestLoad.current) return;
       setState({ status: "ready", dream });
       if (fresh === "1" && dream.interpretation === null && !started.current) {
         started.current = true;
         void interpret();
       }
     } catch (error) {
+      if (run !== latestLoad.current) return;
       setState({ status: "failed", message: apiMessage(error, "This dream couldn't be loaded.") });
     }
   }, [id, fresh, interpret, sample]);
