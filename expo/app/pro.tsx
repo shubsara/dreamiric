@@ -149,11 +149,7 @@ export default function ProScreen() {
             />
           ) : !storeAvailable ? (
             <Notice
-              text={
-                Platform.OS === "android"
-                  ? "Dreamiric Pro isn't sold in the Android app yet. If your account already has Pro, it works here too."
-                  : "Dreamiric Pro is bought in the iPhone app, through the App Store. It isn't available on this device yet."
-              }
+              text="Dreamiric Pro isn't sold in this app yet. If your account already has Pro, it works here too."
             />
           ) : offer.plans.length === 0 ? (
             <Notice
