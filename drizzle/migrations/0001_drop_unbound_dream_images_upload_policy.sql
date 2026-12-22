@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Authenticated users can upload dream images" ON storage.objects;
