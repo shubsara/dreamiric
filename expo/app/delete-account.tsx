@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ScreenHeader } from "@/components/ScreenHeader";
@@ -55,8 +55,9 @@ export default function DeleteAccountScreen() {
             Records of past payments are kept where the law requires them.
           </Text>
           <Text className="text-[17px] leading-[26px] text-muted-foreground">
-            Deleting your account does not cancel a Dreamiric Pro subscription bought through the App Store. Cancel it
-            first in your App Store subscriptions, or it keeps renewing.
+            {Platform.OS === "ios"
+              ? "Deleting your account does not cancel a Dreamiric Pro subscription bought through the App Store. Cancel it first in your App Store subscriptions, or it keeps renewing."
+              : "Deleting your account does not cancel a Dreamiric Pro subscription. Cancel it first where you bought it, or it keeps renewing."}
           </Text>
           {problem ? (
             <Text accessibilityRole="alert" className="text-[15px] leading-[21px] text-destructive">

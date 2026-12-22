@@ -136,7 +136,9 @@ export default function ProScreen() {
             <Notice
               text={
                 offer.account.managedByApple
-                  ? "You have Dreamiric Pro. Change or cancel it in your App Store subscriptions."
+                  ? Platform.OS === "ios"
+                    ? "You have Dreamiric Pro. Change or cancel it in your App Store subscriptions."
+                    : "You have Dreamiric Pro. Change or cancel it where you bought it."
                   : Platform.OS === "ios"
                     ? "You have Dreamiric Pro on this account. It was bought outside the App Store, so there is nothing to buy here."
                     : "You have Dreamiric Pro on this account, so every dream is kept."
