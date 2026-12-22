@@ -5,6 +5,7 @@ import {
   getVapidKey,
   savePushSubscription,
 } from "@/lib/push-subscription.functions";
+import { ensurePushRegistration, getPushRegistration } from "@/lib/push-worker";
 import { useToast } from "@/hooks/use-toast";
 
 function urlBase64ToUint8Array(base64String: string): ArrayBuffer {
@@ -33,10 +34,17 @@ export function NotificationToggle() {
       return;
     }
 
-    navigator.serviceWorker.ready.then(async (reg) => {
-      const existing = await reg.pushManager.getSubscription();
-      if (existing) setStatus("subscribed");
-    });
+    // Only look for a worker that is already there; one is registered when reminders are turned on.
+    let cancelled = false;
+    getPushRegistration()
+      .then((reg) => reg?.pushManager.getSubscription())
+      .then((existing) => {
+        if (existing && !cancelled) setStatus("subscribed");
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const subscribe = useCallback(async () => {
@@ -60,8 +68,8 @@ export function NotificationToggle() {
         return;
       }
 
-      // 3. Subscribe via service worker
-      const registration = await navigator.serviceWorker.ready;
+      // 3. Start the notification worker if needed, then subscribe through it
+      const registration = await ensurePushRegistration();
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(data.publicKey),
@@ -95,8 +103,8 @@ export function NotificationToggle() {
   const unsubscribe = useCallback(async () => {
     setStatus("loading");
     try {
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.getSubscription();
+      const registration = await getPushRegistration();
+      const subscription = await registration?.pushManager.getSubscription();
 
       if (subscription) {
         const endpoint = subscription.endpoint;

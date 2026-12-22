@@ -35,3 +35,7 @@
 - [x] Google Play download badge built for the home page and blog, switched off until the app is live (checked with it switched on, then switched off again).
 - [ ] Awaiting the owner: say when the Android app is live on Google Play, then turn the badge on (`GOOGLE_PLAY_LIVE` in `src/lib/site.ts`) and publish.
 - [ ] Publish the website so the blog goes live.
+
+# Morning reminders on the website
+- [x] The reminder bell no longer spins forever: the notification helper is back and starts when the bell is tapped (checked signed in with a temporary test user; it started and the button responded).
+- [ ] Awaiting the owner after publishing: turn reminders on in a normal browser and confirm a 7 AM reminder arrives (the test browser cannot receive notifications).
