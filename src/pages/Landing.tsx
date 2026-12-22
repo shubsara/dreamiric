@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Moon, Sparkles, Brain, TrendingUp, Mic, Shield, ArrowRight, Star, ChevronRight, HelpCircle, ChevronDown, Check, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 import { useNavigate } from "@/lib/router-compat";
+import { GooglePlayBadge } from "@/components/GooglePlayBadge";
 import { cn } from "@/lib/utils";
 
 const JSON_LD_ORG = {
@@ -140,7 +142,13 @@ export default function Landing() {
           </div>
           <span className="font-display text-lg font-semibold text-foreground tracking-tight">Dreamiric</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link
+            to="/blog"
+            className="rounded-lg px-3 py-2 font-body text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Blog
+          </Link>
           <Button
             variant="ghost"
             onClick={() => navigate("/auth")}
@@ -185,6 +193,7 @@ export default function Landing() {
           </Button>
           <span className="text-xs text-muted-foreground font-body">No credit card required</span>
         </div>
+        <GooglePlayBadge className="mt-6 animate-dream-in" />
 
         {/* Hero visual — floating moon card */}
         <div className="relative mt-16 md:mt-20 mx-auto max-w-3xl animate-dream-in" style={{ animationDelay: "400ms" }}>
@@ -446,6 +455,9 @@ export default function Landing() {
           </div>
           <p className="text-xs text-muted-foreground font-body">
             © {new Date().getFullYear()} Dreamiric. Your dreams, your insights, your privacy.
+            <Link to="/blog" className="ml-2 underline underline-offset-2 hover:text-foreground">
+              Blog
+            </Link>
             <a href="/privacy" className="ml-2 underline underline-offset-2 hover:text-foreground">
               Privacy Policy
             </a>

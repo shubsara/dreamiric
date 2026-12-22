@@ -17,6 +17,15 @@ const entries: SitemapEntry[] = [
   { path: "/auth", changefreq: "monthly", priority: "0.5" },
   { path: "/install", changefreq: "monthly", priority: "0.6" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  // Blog articles live in the blog_posts table; add each new article's address here with its publish date.
+  { path: "/blog/how-to-keep-a-dream-journal", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/how-to-remember-your-dreams", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/recurring-dreams-meaning", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/common-dream-symbols", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/snake-in-dream-meaning", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/teeth-falling-out-dream-meaning", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog/jungian-dream-analysis", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
 ]
 
 function generateSitemap(entries: SitemapEntry[]) {

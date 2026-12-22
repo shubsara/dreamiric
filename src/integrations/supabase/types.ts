@@ -14,6 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          author: string
+          body: string
+          category: string
+          description: string
+          id: string
+          published_at: string
+          reading_minutes: number
+          slug: string
+          sources: NonNullable<Json>
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author?: string
+          body: string
+          category: string
+          description: string
+          id?: string
+          published_at?: string
+          reading_minutes?: number
+          slug: string
+          sources?: NonNullable<Json>
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          category?: string
+          description?: string
+          id?: string
+          published_at?: string
+          reading_minutes?: number
+          slug?: string
+          sources?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       dream_messages: {
         Row: {
           content: string

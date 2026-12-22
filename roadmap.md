@@ -28,3 +28,10 @@
 - [ ] Awaiting the owner: whether Android sells Pro through Google Play at launch (built for now as: launch free, existing Pro accounts stay Pro).
 - [ ] Awaiting the owner: publish the website, then Publish -> Play Store (Android), create the app in Play Console with package `app.lovable.dreamweaverai.xgmpxh`, and complete the Play Console checklist.
 - [ ] Check on Android while signed in: sign-in (incl. Google), saving a dream, voice recording, the Pro screen wording.
+
+# Website blog and Google Play badge
+- [x] Blog at /blog with seven research-backed articles, each on its own page with author, sources, FAQ and search data (checked in the browser).
+- [x] "Blog" links on the home page (top and bottom); blog pages added to the site map.
+- [x] Google Play download badge built for the home page and blog, switched off until the app is live (checked with it switched on, then switched off again).
+- [ ] Awaiting the owner: say when the Android app is live on Google Play, then turn the badge on (`GOOGLE_PLAY_LIVE` in `src/lib/site.ts`) and publish.
+- [ ] Publish the website so the blog goes live.

@@ -16,6 +16,8 @@ import { Route as JournalRouteImport } from './routes/journal'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiDreamChatRouteImport } from './routes/api/dream-chat'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAppleNotificationsRouteImport } from './routes/api/public/apple-notifications'
 import { Route as ApiPublicDreamsRouteImport } from './routes/api/public/dreams'
@@ -58,6 +60,16 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const ApiDreamChatRoute = ApiDreamChatRouteImport.update({
   id: '/api/dream-chat',
   path: '/api/dream-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
@@ -112,6 +124,8 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
@@ -129,6 +143,8 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
@@ -147,6 +163,8 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/dream-chat': typeof ApiDreamChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/apple-notifications': typeof ApiPublicAppleNotificationsRoute
   '/api/public/dreams': typeof ApiPublicDreamsRouteWithChildren
@@ -166,6 +184,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/blog/$slug'
+    | '/blog/'
     | '/api/public/account'
     | '/api/public/apple-notifications'
     | '/api/public/dreams'
@@ -183,6 +203,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/blog/$slug'
+    | '/blog'
     | '/api/public/account'
     | '/api/public/apple-notifications'
     | '/api/public/dreams'
@@ -200,6 +222,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/api/dream-chat'
+    | '/blog/$slug'
+    | '/blog/'
     | '/api/public/account'
     | '/api/public/apple-notifications'
     | '/api/public/dreams'
@@ -218,6 +242,8 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiDreamChatRoute: typeof ApiDreamChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAppleNotificationsRoute: typeof ApiPublicAppleNotificationsRoute
   ApiPublicDreamsRoute: typeof ApiPublicDreamsRouteWithChildren
@@ -274,6 +300,20 @@ declare module '@tanstack/react-router' {
       path: '/api/dream-chat'
       fullPath: '/api/dream-chat'
       preLoaderRoute: typeof ApiDreamChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/account': {
@@ -368,6 +408,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiDreamChatRoute: ApiDreamChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAppleNotificationsRoute: ApiPublicAppleNotificationsRoute,
   ApiPublicDreamsRoute: ApiPublicDreamsRouteWithChildren,

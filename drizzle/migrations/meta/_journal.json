@@ -15,6 +15,13 @@
       "when": 1797915546137,
       "tag": "0001_drop_unbound_dream_images_upload_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797915707947,
+      "tag": "0002_create_blog_posts",
+      "breakpoints": true
     }
   ]
 }
