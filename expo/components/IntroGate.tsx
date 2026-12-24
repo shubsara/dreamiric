@@ -11,7 +11,12 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@/components/ui/Text";
-import { markIntroSeen, wasIntroSeen } from "@/lib/intro";
+import {
+  endIntroReplay,
+  markIntroSeen,
+  useIntroReplay,
+  wasIntroSeen,
+} from "@/lib/intro";
 import { useReduceMotion } from "@/lib/motion";
 import { useSampleData } from "@/lib/sample-data";
 import { Video } from "@/lib/video";
@@ -30,11 +35,13 @@ const LEAVE_MS = 500;
 
 /**
  * The intro film, shown over the app the first time it is opened on this phone, with Skip.
- * It never plays again afterwards, never with Reduce Motion on, and never over the sample data used for store images.
+ * It does not play again on its own afterwards, nor with Reduce Motion on, nor over the sample data used for store
+ * images; "Watch the intro" on the You tab plays it again on request.
  */
 export function IntroGate() {
   const sample = useSampleData();
   const reduceMotion = useReduceMotion();
+  const replay = useIntroReplay();
   const [stage, setStage] = useState<"checking" | "playing" | "done">(
     "checking",
   );
@@ -54,6 +61,8 @@ export function IntroGate() {
     setStage("done");
   }, []);
 
+  // Asked for by name from the You tab, so it plays whatever was remembered.
+  if (replay) return <Intro onDone={endIntroReplay} />;
   if (stage === "done" || sample || reduceMotion) return null;
   // A plain night ground for the instant storage takes to answer, so the app never flashes before its intro.
   if (stage === "checking")

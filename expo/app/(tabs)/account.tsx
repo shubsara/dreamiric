@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { type GetAccountOutput, getAccount } from "@/lib/api.gen";
 import { apiMessage } from "@/lib/api-message";
+import { replayIntro } from "@/lib/intro";
 import { readable } from "@/lib/layout";
 import { sampleAccount, sampleUser, useSampleData } from "@/lib/sample-data";
 import { signOut, useSession } from "@/lib/supabase-auth";
@@ -78,6 +79,7 @@ export default function AccountScreen() {
             description="Use the account you have on the website. Your dreams and your plan come with you."
             action={{ label: "Sign in", onPress: () => router.push("/sign-in") }}
           />
+          <Row label="Watch the intro" onPress={replayIntro} />
           <Row label="Privacy policy" onPress={() => router.push("/privacy")} />
         </>
       ) : (
@@ -108,6 +110,7 @@ export default function AccountScreen() {
           )}
 
           <View>
+            <Row label="Watch the intro" onPress={replayIntro} />
             <Row label="Privacy policy" onPress={() => router.push("/privacy")} />
             <Row label="Sign out" onPress={() => void signOut()} />
             <Row label="Delete account" destructive onPress={() => router.push("/delete-account")} />
