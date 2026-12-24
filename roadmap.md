@@ -39,3 +39,4 @@
 # Morning reminders on the website
 - [x] The reminder bell no longer spins forever: the notification helper is back and starts when the bell is tapped (checked signed in with a temporary test user; it started and the button responded).
 - [ ] Awaiting the owner after publishing: turn reminders on in a normal browser and confirm a 7 AM reminder arrives (the test browser cannot receive notifications).
+- [x] Intro film: plays once on the app's first open (Skip, silent) and loops behind the top of the home page (pause button). Needs the next app build and a website publish.

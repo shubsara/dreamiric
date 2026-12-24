@@ -13,6 +13,7 @@ import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { ProStoreSync } from "../components/ProStoreSync";
+import { IntroGate } from "../components/IntroGate";
 import { SampleDataGate } from "../components/SampleDataGate";
 import { WelcomeGate } from "../components/WelcomeGate";
 import { LovableApiGate } from "../components/lovable-api-gate";
@@ -116,6 +117,7 @@ export default function RootLayout() {
                     <ProStoreSync />
                   </LovableApiGate>
                 </ExpandHost>
+                <IntroGate />
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

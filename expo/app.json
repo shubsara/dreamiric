@@ -7,7 +7,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "scheme": "p8b2490ee44d1486eae6c809779ecf814",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -33,7 +37,8 @@
           "enableBackgroundPlayback": false
         }
       ],
-      "expo-iap"
+      "expo-iap",
+      "expo-video"
     ],
     "android": {
       "package": "app.lovable.dreamweaverai.xgmpxh",

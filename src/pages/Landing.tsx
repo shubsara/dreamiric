@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useNavigate } from "@/lib/router-compat";
 import { GooglePlayBadge } from "@/components/GooglePlayBadge";
+import { HeroVideo } from "@/components/HeroVideo";
 import { cn } from "@/lib/utils";
 
 const JSON_LD_ORG = {
@@ -126,13 +127,15 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[10%] left-[15%] w-[500px] h-[500px] rounded-full bg-primary/[0.04] blur-[100px]" />
         <div className="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] rounded-full bg-accent/[0.04] blur-[100px]" />
         <div className="absolute top-[60%] left-[60%] w-[300px] h-[300px] rounded-full bg-primary/[0.03] blur-[80px]" />
       </div>
+
+      <HeroVideo />
 
       {/* ── NAV ── */}
       <nav className="relative z-20 flex items-center justify-between max-w-6xl mx-auto px-6 py-5">
