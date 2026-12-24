@@ -36,7 +36,8 @@ const LEAVE_MS = 500;
 /**
  * The intro film, shown over the app the first time it is opened on this phone, with Skip.
  * It does not play again on its own afterwards, nor with Reduce Motion on, nor over the sample data used for store
- * images; "Watch the intro" on the You tab plays it again on request.
+ * images; "Watch the intro" on the You tab plays it again on request, and the welcome screens for a new signup open
+ * with it.
  */
 export function IntroGate() {
   const sample = useSampleData();
@@ -70,7 +71,8 @@ export function IntroGate() {
   return <Intro onDone={finish} />;
 }
 
-function Intro({ onDone }: { onDone: () => void }) {
+/** The film with its Skip button and closing title, filling whatever it is laid over; calls onDone once it has faded out. */
+export function Intro({ onDone }: { onDone: () => void }) {
   const insets = useSafeAreaInsets();
   const title = useSharedValue(0);
   const veil = useSharedValue(1);

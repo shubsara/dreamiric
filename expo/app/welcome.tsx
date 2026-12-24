@@ -15,10 +15,11 @@ import {
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Intro } from "@/components/IntroGate";
 import { Text } from "@/components/ui/Text";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
-import { useEntrance } from "@/lib/motion";
+import { useEntrance, useReduceMotion } from "@/lib/motion";
 import { useSession } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 import { markWelcomed } from "@/lib/welcome";
@@ -41,7 +42,7 @@ const pages = [
   },
 ] as const;
 
-/** Three screens shown once to a new signup, ending on their first dream. */
+/** The intro film, then three screens, shown once to a new signup and ending on their first dream. */
 export default function WelcomeScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -56,6 +57,11 @@ export default function WelcomeScreen() {
   // The page Continue is scrolling to; scroll positions on the way there must not move the dots back.
   const heading = useRef<number | null>(null);
   const last = page === pages.length - 1;
+  // The film opens the welcome and can be skipped; with Reduce Motion on the screens start straight away.
+  const reduceMotion = useReduceMotion();
+  const [filmOver, setFilmOver] = useState(false);
+  // While it covers them, the screens beneath stay out of a screen reader's way (aria-hidden below).
+  const film = !filmOver && !reduceMotion;
 
   function remember() {
     if (session) void markWelcomed(session.user.id);
@@ -109,6 +115,7 @@ export default function WelcomeScreen() {
         onMomentumScrollEnd={settle}
         onScroll={settle}
         scrollEventThrottle={64}
+        aria-hidden={film}
         className="flex-1"
       >
         {pages.map((item, index) => (
@@ -137,7 +144,7 @@ export default function WelcomeScreen() {
         ))}
       </ScrollView>
 
-      {last ? null : (
+      {last || film ? null : (
         <View className="absolute right-0 px-stack" style={{ top: insets.top + 4 }}>
           <Pressable
             accessibilityRole="button"
@@ -149,7 +156,11 @@ export default function WelcomeScreen() {
         </View>
       )}
 
-      <View className="absolute bottom-0 left-0 right-0" style={{ paddingBottom: insets.bottom + 16 }}>
+      <View
+        className="absolute bottom-0 left-0 right-0"
+        style={{ paddingBottom: insets.bottom + 16 }}
+        aria-hidden={film}
+      >
         <View className="gap-inset px-margin" style={readable}>
           <View
             accessible
@@ -174,6 +185,8 @@ export default function WelcomeScreen() {
           </Pressable>
         </View>
       </View>
+
+      {film ? <Intro onDone={() => setFilmOver(true)} /> : null}
     </View>
   );
 }
