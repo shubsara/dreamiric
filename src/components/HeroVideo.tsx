@@ -28,7 +28,10 @@ export function HeroVideo() {
 
   return (
     <div className="absolute inset-x-0 top-0 h-[44rem] md:h-[50rem]">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <video
           ref={video}
           muted
@@ -53,8 +56,14 @@ export function HeroVideo() {
         onClick={toggle}
         className="absolute right-4 top-20 z-30 inline-flex size-10 items-center justify-center rounded-full border border-border/60 bg-background/60 text-muted-foreground backdrop-blur-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
       >
-        {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
-        <span className="sr-only">{playing ? "Pause background video" : "Play background video"}</span>
+        {playing ? (
+          <Pause className="size-4" aria-hidden="true" />
+        ) : (
+          <Play className="size-4" aria-hidden="true" />
+        )}
+        <span className="sr-only">
+          {playing ? "Pause background video" : "Play background video"}
+        </span>
       </button>
     </div>
   );
