@@ -1,6 +1,6 @@
 import { useEventListener } from "expo";
 import { Image } from "expo-image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
@@ -11,14 +11,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@/components/ui/Text";
-import {
-  endIntroReplay,
-  markIntroSeen,
-  useIntroReplay,
-  wasIntroSeen,
-} from "@/lib/intro";
-import { useReduceMotion } from "@/lib/motion";
-import { useSampleData } from "@/lib/sample-data";
+import { endIntroReplay, useIntroReplay } from "@/lib/intro";
 import { Video } from "@/lib/video";
 
 const film = require("../assets/intro.mp4");
@@ -34,41 +27,12 @@ const STILL_MS = 2600;
 const LEAVE_MS = 500;
 
 /**
- * The intro film, shown over the app the first time it is opened on this phone, with Skip.
- * It does not play again on its own afterwards, nor with Reduce Motion on, nor over the sample data used for store
- * images; "Watch the intro" on the You tab plays it again on request, and the welcome screens for a new signup open
- * with it.
+ * Plays the intro film over the app when "Watch the intro" on the You tab asks for it.
+ * The film never plays on its own here: it opens the welcome screens for a new signup (app/welcome.tsx).
  */
 export function IntroGate() {
-  const sample = useSampleData();
-  const reduceMotion = useReduceMotion();
   const replay = useIntroReplay();
-  const [stage, setStage] = useState<"checking" | "playing" | "done">(
-    "checking",
-  );
-
-  useEffect(() => {
-    let alive = true;
-    void wasIntroSeen().then((seen) => {
-      if (alive) setStage(seen ? "done" : "playing");
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const finish = useCallback(() => {
-    void markIntroSeen();
-    setStage("done");
-  }, []);
-
-  // Asked for by name from the You tab, so it plays whatever was remembered.
-  if (replay) return <Intro onDone={endIntroReplay} />;
-  if (stage === "done" || sample || reduceMotion) return null;
-  // A plain night ground for the instant storage takes to answer, so the app never flashes before its intro.
-  if (stage === "checking")
-    return <View className="bg-background" style={StyleSheet.absoluteFill} />;
-  return <Intro onDone={finish} />;
+  return replay ? <Intro onDone={endIntroReplay} /> : null;
 }
 
 /** The film with its Skip button and closing title, filling whatever it is laid over; calls onDone once it has faded out. */
